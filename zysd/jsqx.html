@@ -649,53 +649,6 @@
         text-align: center;
       }
 
-      .memory-sync {
-        margin-top: 16px;
-        padding-top: 14px;
-        border-top: 1px solid var(--border-light);
-      }
-
-      .memory-sync summary {
-        color: var(--text-2);
-        font-size: 0.82rem;
-        font-weight: 600;
-        cursor: pointer;
-      }
-
-      .memory-sync-tip {
-        margin: 8px 0 0;
-        color: var(--text-3);
-        font-size: 0.72rem;
-        line-height: 1.5;
-      }
-
-      .memory-sync-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin-top: 12px;
-      }
-
-      .memory-sync-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-        margin-top: 12px;
-      }
-
-      .memory-sync-auto {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        color: var(--text-2);
-        font-size: 0.78rem;
-      }
-
-      @media (max-width: 640px) {
-        .memory-sync-grid { grid-template-columns: 1fr; }
-      }
-
       @media (max-width: 640px) {
         .memory-row { grid-template-columns: 1fr; }
         .memory-row-actions { justify-content: flex-start; }
@@ -898,40 +851,7 @@
           <button class="tool-button" type="button" data-filter="有光伏">有光伏</button>
         </div>
         <div class="memory-list" id="memory-list" aria-live="polite"></div>
-        <details class="memory-sync">
-          <summary>云端同步（GitHub，可选）</summary>
-          <p class="memory-sync-tip">Token 只保存在本机浏览器；仓库公开时，同步的记录对所有人可见。</p>
-          <div class="memory-sync-grid">
-            <label class="memory-field" for="sync-repo">
-              <span>仓库（owner/repo）</span>
-              <input id="sync-repo" type="text" placeholder="例如 yourname/price-curves" autocomplete="off">
-            </label>
-            <label class="memory-field memory-field-tag" for="sync-branch">
-              <span>分支</span>
-              <input id="sync-branch" type="text" value="main" autocomplete="off">
-            </label>
-            <label class="memory-field" for="sync-path">
-              <span>数据文件路径</span>
-              <input id="sync-path" type="text" placeholder="memory/js.json" autocomplete="off">
-            </label>
-            <label class="memory-field" for="sync-token">
-              <span>GitHub Token（仅存本机）</span>
-              <input id="sync-token" type="password" placeholder="github_pat_..." autocomplete="off">
-            </label>
-          </div>
-          <div class="memory-sync-actions">
-            <button class="tool-button" type="button" id="sync-save">保存设置</button>
-            <button class="tool-button" type="button" id="sync-pull">拉取云端</button>
-            <button class="tool-button primary" type="button" id="sync-push">推送云端</button>
-            <label class="memory-sync-auto">
-              <input id="sync-auto" type="checkbox">
-              保存/删除时自动同步
-            </label>
-          </div>
-          <p class="pv-status" id="sync-status" role="status">
-            未配置云端同步；配置后可多人共享同一记忆库。
-          </p>
-        </details>
+        <p class="pv-status" id="sync-status" role="status">云端同步已启用：保存或删除记录后自动同步。</p>
       </section>
     </main>
 
@@ -1684,12 +1604,11 @@
         const MEMORY_KEY = 'qx-memory:js';
         const MEMORY_NAME_KEY = 'qx-memory:js:last-name';
         const MEMORY_PROVINCE = '江苏';
-        const DEFAULT_SYNC_PATH = 'memory/js.json';
-        const SYNC_REPO_KEY = 'qx-github-repo';
-        const SYNC_BRANCH_KEY = 'qx-github-branch';
-        const SYNC_TOKEN_KEY = 'qx-github-token';
-        const SYNC_AUTO_KEY = 'qx-github-auto';
-        const SYNC_PATH_KEY = 'qx-github-path:js';
+        const SYNC_CONFIG = Object.freeze({
+          repo: 'marvinfight/marvinfight.github.io',
+          branch: 'main',
+          path: 'memory/js.json',
+        });
 
         function loadMemoryStore() {
           try {
@@ -1884,7 +1803,7 @@
           renderMemoryList();
           const saved = memoryRecords[name];
           setMemoryStatus(`已${existing ? '覆盖' : '保存'}客户「${name}」（${saved.tag || '无光伏'}）的测算记录。`);
-          if (syncAutoEnabled() && syncConfigured()) {
+          if (syncConfigured()) {
             pushCloud().catch((error) => setSyncStatus(error.message, true));
           }
         }
@@ -1925,7 +1844,7 @@
           if (!persistMemory()) return;
           renderMemoryList();
           setMemoryStatus(`已删除客户「${name}」的测算记录。`);
-          if (syncAutoEnabled() && syncConfigured()) {
+          if (syncConfigured()) {
             pushCloud({ deleted: [name] }).catch((error) => setSyncStatus(error.message, true));
           }
         }
@@ -1997,46 +1916,38 @@
           else delete element.dataset.state;
         }
 
-        function syncStorageGet(key) {
+        function syncToken() {
           try {
-            return localStorage.getItem(key) || '';
+            return localStorage.getItem('qx-github-token') || '';
           } catch (error) {
             return '';
           }
         }
 
-        function syncStorageSet(key, value) {
+        function captureSyncTokenFromUrl() {
           try {
-            localStorage.setItem(key, value);
+            const params = new URLSearchParams(location.search);
+            const token = (params.get('sync_token') || '').trim();
+            if (!token) return;
+            localStorage.setItem('qx-github-token', token);
+            params.delete('sync_token');
+            const query = params.toString();
+            history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
           } catch (error) { /* 忽略 */ }
-        }
-
-        function defaultSyncRepo() {
-          const host = location.hostname || '';
-          if (host.endsWith('.github.io')) {
-            const owner = host.slice(0, -'.github.io'.length);
-            if (owner) return `${owner}/${owner}.github.io`;
-          }
-          return '';
         }
 
         function loadSyncSettings() {
           return {
-            repo: syncStorageGet(SYNC_REPO_KEY) || defaultSyncRepo(),
-            branch: syncStorageGet(SYNC_BRANCH_KEY) || 'main',
-            token: syncStorageGet(SYNC_TOKEN_KEY),
-            path: syncStorageGet(SYNC_PATH_KEY) || DEFAULT_SYNC_PATH,
-            auto: syncStorageGet(SYNC_AUTO_KEY) === '1',
+            repo: SYNC_CONFIG.repo,
+            branch: SYNC_CONFIG.branch,
+            token: syncToken(),
+            path: SYNC_CONFIG.path,
+            auto: true,
           };
         }
 
         function syncConfigured() {
-          const settings = loadSyncSettings();
-          return Boolean(settings.repo && settings.token);
-        }
-
-        function syncAutoEnabled() {
-          return loadSyncSettings().auto;
+          return Boolean(SYNC_CONFIG.repo && SYNC_CONFIG.token);
         }
 
         function githubHeaders(token) {
@@ -2101,7 +2012,7 @@
 
         async function pushCloud({ deleted = [] } = {}) {
           if (!syncConfigured()) {
-            setSyncStatus('请先填写仓库和 Token 后再推送。', true);
+            setSyncStatus('云端同步未就绪：请让管理员用一次性设置链接打开本页。', true);
             return false;
           }
           setSyncStatus('正在推送到云端…');
@@ -2148,7 +2059,7 @@
 
         async function pullCloud() {
           if (!syncConfigured()) {
-            setSyncStatus('请先填写仓库和 Token 后再拉取。', true);
+            setSyncStatus('云端同步未就绪：请让管理员用一次性设置链接打开本页。', true);
             return;
           }
           setSyncStatus('正在从云端拉取…');
@@ -2169,42 +2080,14 @@
           setSyncStatus(`云端共 ${Object.keys(remote.records).length} 条记录，本地更新 ${updated} 条。`);
         }
 
-        function initSyncPanel() {
-          const repoInput = document.getElementById('sync-repo');
-          const branchInput = document.getElementById('sync-branch');
-          const pathInput = document.getElementById('sync-path');
-          const tokenInput = document.getElementById('sync-token');
-          const autoInput = document.getElementById('sync-auto');
-          if (!repoInput || !branchInput || !pathInput || !tokenInput || !autoInput) return;
-
-          const settings = loadSyncSettings();
-          repoInput.value = settings.repo;
-          branchInput.value = settings.branch;
-          pathInput.value = settings.path;
-          tokenInput.value = settings.token;
-          autoInput.checked = settings.auto;
-
-          const persistSettings = () => {
-            syncStorageSet(SYNC_REPO_KEY, repoInput.value.trim());
-            syncStorageSet(SYNC_BRANCH_KEY, branchInput.value.trim() || 'main');
-            syncStorageSet(SYNC_TOKEN_KEY, tokenInput.value.trim());
-            syncStorageSet(SYNC_PATH_KEY, pathInput.value.trim() || DEFAULT_SYNC_PATH);
-            syncStorageSet(SYNC_AUTO_KEY, autoInput.checked ? '1' : '0');
-            setSyncStatus('同步设置已保存在本机浏览器。');
-          };
-
-          document.getElementById('sync-save').addEventListener('click', persistSettings);
-          autoInput.addEventListener('change', persistSettings);
-          document.getElementById('sync-pull').addEventListener('click', () => {
-            pullCloud().catch((error) => setSyncStatus(error.message, true));
-          });
-          document.getElementById('sync-push').addEventListener('click', () => {
-            pushCloud().catch((error) => setSyncStatus(error.message, true));
-          });
-
-          if (settings.auto && settings.repo && settings.token) {
-            pullCloud().catch((error) => setSyncStatus(error.message, true));
+        function initSyncStatus() {
+          const status = document.getElementById('sync-status');
+          if (!status) return;
+          if (!syncConfigured()) {
+            setSyncStatus('云端同步未就绪：请让管理员用一次性设置链接打开本页。', true);
+            return;
           }
+          pullCloud().catch((error) => setSyncStatus(error.message, true));
         }
 
         function initMemoryPanel() {
@@ -2248,9 +2131,10 @@
             });
           });
           renderMemoryList();
-          initSyncPanel();
+          initSyncStatus();
         }
 
+        captureSyncTokenFromUrl();
         initMemoryPanel();
 
         renderAll();
