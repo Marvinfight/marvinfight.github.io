@@ -478,6 +478,221 @@
 
         .curve-chart { padding: 10px; }
       }
+
+      /* ── 客户测算记忆库 ── */
+      .memory-save-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 12px;
+      }
+
+      .memory-field {
+        display: grid;
+        flex: 1 1 260px;
+        gap: 5px;
+      }
+
+      .memory-field span {
+        color: var(--text-3);
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .memory-field input {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 9px 12px;
+        color: #0f172a;
+        background: #f8fafc;
+        font-size: 0.84rem;
+        font-weight: 500;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .memory-field input:hover { border-color: #cbd5e1; }
+
+      .memory-field input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgb(37 99 235 / 10%);
+        outline: none;
+        background: #fff;
+      }
+
+      .memory-field-tag { flex: 0 0 150px; }
+
+      .memory-field select {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 9px 12px;
+        color: #0f172a;
+        background: #f8fafc;
+        font-size: 0.84rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .memory-field select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgb(37 99 235 / 10%);
+        outline: none;
+        background: #fff;
+      }
+
+      .memory-filter {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .memory-filter .tool-button {
+        padding: 6px 12px;
+        font-size: 0.78rem;
+      }
+
+      .memory-filter .tool-button.is-active {
+        border-color: var(--primary);
+        color: #fff;
+        background: var(--primary);
+      }
+
+      .memory-tag {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .memory-tag[data-tag="无光伏"] {
+        color: #475569;
+        background: #e2e8f0;
+      }
+
+      .memory-tag[data-tag="有光伏"] {
+        color: #1d4ed8;
+        background: #dbeafe;
+      }
+
+      .memory-tag[data-tag="未分类"] {
+        color: #92400e;
+        background: #fef3c7;
+      }
+
+      .memory-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .memory-row {
+        display: grid;
+        grid-template-columns: minmax(120px, 1.2fr) minmax(150px, 1fr) minmax(140px, 1.2fr) auto;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #f8fafc;
+        font-size: 0.8rem;
+      }
+
+      .memory-customer {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        color: #0f172a;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+
+      .memory-time {
+        color: var(--text-3);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .memory-result {
+        color: var(--primary);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+
+      .memory-row-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 6px;
+      }
+
+      .memory-row-actions .tool-button {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+      }
+
+      .memory-empty {
+        padding: 14px;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        color: var(--text-3);
+        font-size: 0.8rem;
+        text-align: center;
+      }
+
+      .memory-sync {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .memory-sync summary {
+        color: var(--text-2);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .memory-sync-tip {
+        margin: 8px 0 0;
+        color: var(--text-3);
+        font-size: 0.72rem;
+        line-height: 1.5;
+      }
+
+      .memory-sync-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .memory-sync-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .memory-sync-auto {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-2);
+        font-size: 0.78rem;
+      }
+
+      @media (max-width: 640px) {
+        .memory-sync-grid { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 640px) {
+        .memory-row { grid-template-columns: 1fr; }
+        .memory-row-actions { justify-content: flex-start; }
+      }
     </style>
   </head>
   <body>
@@ -601,6 +816,77 @@
           id="curve-chart-pv-customer"
           aria-label="还原后的无光伏客户曲线预览"
         ></div>
+      </section>
+
+      <section class="pv-panel memory-panel" aria-label="客户测算记忆库">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">记忆库</p>
+            <h2>客户测算记录<small>（本地保存，可选云端同步）</small></h2>
+          </div>
+          <div class="panel-actions">
+            <button class="tool-button" type="button" id="memory-export">导出全部</button>
+            <button class="tool-button" type="button" id="memory-import">导入备份</button>
+            <input id="memory-import-file" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <div class="memory-save-row">
+          <label class="memory-field" for="memory-name">
+            <span>客户名称</span>
+            <input id="memory-name" type="text" placeholder="请输入客户名称" autocomplete="off">
+          </label>
+          <label class="memory-field memory-field-tag" for="memory-tag">
+            <span>分类</span>
+            <select id="memory-tag">
+              <option value="无光伏" selected>无光伏</option>
+              <option value="有光伏">有光伏</option>
+            </select>
+          </label>
+          <button class="tool-button primary" type="button" id="memory-save">保存本次测算</button>
+        </div>
+        <p class="pv-status" id="memory-status" role="status">
+          记录默认保存在当前浏览器，同名客户保存时会提示是否覆盖；可在下方配置云端同步，或导出 JSON 备份。
+        </p>
+        <div class="memory-filter" id="memory-filter" role="group" aria-label="按分类筛选记录">
+          <button class="tool-button is-active" type="button" data-filter="全部">全部</button>
+          <button class="tool-button" type="button" data-filter="无光伏">无光伏</button>
+          <button class="tool-button" type="button" data-filter="有光伏">有光伏</button>
+        </div>
+        <div class="memory-list" id="memory-list" aria-live="polite"></div>
+        <details class="memory-sync">
+          <summary>云端同步（GitHub，可选）</summary>
+          <p class="memory-sync-tip">Token 只保存在本机浏览器；仓库公开时，同步的记录对所有人可见。</p>
+          <div class="memory-sync-grid">
+            <label class="memory-field" for="sync-repo">
+              <span>仓库（owner/repo）</span>
+              <input id="sync-repo" type="text" placeholder="例如 yourname/price-curves" autocomplete="off">
+            </label>
+            <label class="memory-field memory-field-tag" for="sync-branch">
+              <span>分支</span>
+              <input id="sync-branch" type="text" value="main" autocomplete="off">
+            </label>
+            <label class="memory-field" for="sync-path">
+              <span>数据文件路径</span>
+              <input id="sync-path" type="text" placeholder="memory/ah.json" autocomplete="off">
+            </label>
+            <label class="memory-field" for="sync-token">
+              <span>GitHub Token（仅存本机）</span>
+              <input id="sync-token" type="password" placeholder="github_pat_..." autocomplete="off">
+            </label>
+          </div>
+          <div class="memory-sync-actions">
+            <button class="tool-button" type="button" id="sync-save">保存设置</button>
+            <button class="tool-button" type="button" id="sync-pull">拉取云端</button>
+            <button class="tool-button primary" type="button" id="sync-push">推送云端</button>
+            <label class="memory-sync-auto">
+              <input id="sync-auto" type="checkbox">
+              保存/删除时自动同步
+            </label>
+          </div>
+          <p class="pv-status" id="sync-status" role="status">
+            未配置云端同步；配置后可多人共享同一记忆库。
+          </p>
+        </details>
       </section>
     </main>
 
@@ -1294,6 +1580,573 @@
           handleFileUpload(fileInput.dataset.curve, fileInput.files[0]);
           fileInput.value = '';
         });
+
+        // ──── 客户测算记忆库（localStorage，仅本浏览器） ────
+        const MEMORY_KEY = 'qx-memory:ah';
+        const MEMORY_NAME_KEY = 'qx-memory:ah:last-name';
+        const MEMORY_PROVINCE = '安徽';
+        const DEFAULT_SYNC_PATH = 'memory/ah.json';
+        const SYNC_REPO_KEY = 'qx-github-repo';
+        const SYNC_BRANCH_KEY = 'qx-github-branch';
+        const SYNC_TOKEN_KEY = 'qx-github-token';
+        const SYNC_AUTO_KEY = 'qx-github-auto';
+        const SYNC_PATH_KEY = 'qx-github-path:ah';
+
+        function loadMemoryStore() {
+          try {
+            const raw = localStorage.getItem(MEMORY_KEY);
+            if (!raw) return {};
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object' || !parsed.records || typeof parsed.records !== 'object') {
+              return {};
+            }
+            return parsed.records;
+          } catch (error) {
+            return {};
+          }
+        }
+
+        let memoryRecords = loadMemoryStore();
+        let memoryFilter = '全部';
+
+        function persistMemory() {
+          const payload = { version: 1, province: MEMORY_PROVINCE, records: memoryRecords };
+          try {
+            localStorage.setItem(MEMORY_KEY, JSON.stringify(payload));
+            return true;
+          } catch (error) {
+            alert('保存失败：浏览器本地存储不可用或已满，请先导出备份。');
+            return false;
+          }
+        }
+
+        function memoryOutputText(id) {
+          const element = document.getElementById(id);
+          return element ? element.textContent.trim() : '';
+        }
+
+        function memoryInputValue(id) {
+          const element = document.getElementById(id);
+          const parsed = Number(element ? element.value : 0);
+          return Number.isFinite(parsed) ? parsed : 0;
+        }
+
+        function toCurve(values) {
+          return Array.from({ length: 24 }, (_, index) => {
+            const parsed = Number(values[index]);
+            return Number.isFinite(parsed) ? parsed : 0;
+          });
+        }
+
+        function captureMemorySnapshot() {
+          return {
+            version: 1,
+            savedAt: new Date().toISOString(),
+            tag: memorySelectedTag(),
+            inputs: {
+              noPv2026: toCurve(state.noPv2026),
+              pvCustomer: toCurve(state.pvCustomer),
+              pvMonthlyGen: memoryInputValue('pv-monthly-gen'),
+              pvMonthlyConsume: memoryInputValue('pv-monthly-consume'),
+              pvCustomerGen: memoryInputValue('pv-customer-gen'),
+              pvCustomerExport: memoryInputValue('pv-customer-export'),
+              pvCustomerConsume: memoryInputValue('pv-customer-consume'),
+            },
+            outputs: {
+              result2026: memoryOutputText('result-2026'),
+              pvRatio: memoryOutputText('pv-ratio'),
+              pvImpact2026: memoryOutputText('pv-impact-2026'),
+              pvCustomerResult2026: memoryOutputText('pv-customer-result-2026'),
+            },
+          };
+        }
+
+        function formatMemoryTime(value) {
+          const date = new Date(value);
+          if (Number.isNaN(date.getTime())) return '--';
+          return date.toLocaleString('zh-CN', { hour12: false });
+        }
+
+        function memoryResultSummary(record) {
+          const outputs = record && record.outputs ? record.outputs : {};
+          const width = outputs.result2026 || '--';
+          const withPv = outputs.pvCustomerResult2026 || '--';
+          return `曲线优势 ${width} / 含光伏 ${withPv}`;
+        }
+
+        function setMemoryStatus(message, warn = false) {
+          const element = document.getElementById('memory-status');
+          if (!element) return;
+          element.textContent = message;
+          if (warn) element.dataset.state = 'warn';
+          else delete element.dataset.state;
+        }
+
+        function memorySelectedTag() {
+          const select = document.getElementById('memory-tag');
+          return select && select.value === '有光伏' ? '有光伏' : '无光伏';
+        }
+
+        function renderMemoryList() {
+          const container = document.getElementById('memory-list');
+          if (!container) return;
+          container.replaceChildren();
+
+          const records = Object.values(memoryRecords)
+            .filter((record) => record && record.name)
+            .filter((record) => memoryFilter === '全部' || (record.tag || '未分类') === memoryFilter)
+            .sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt));
+
+          if (records.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'memory-empty';
+            empty.textContent = Object.keys(memoryRecords).length === 0
+              ? '暂无记录。填写客户名称后点击「保存本次测算」。'
+              : '当前分类下没有记录。';
+            container.append(empty);
+            return;
+          }
+
+          records.forEach((record) => {
+            const row = document.createElement('div');
+            row.className = 'memory-row';
+
+            const name = document.createElement('span');
+            name.className = 'memory-customer';
+            const nameText = document.createElement('span');
+            nameText.textContent = record.name;
+            const badge = document.createElement('span');
+            const tag = record.tag || '未分类';
+            badge.className = 'memory-tag';
+            badge.dataset.tag = tag;
+            badge.textContent = tag;
+            name.append(nameText, badge);
+
+            const time = document.createElement('span');
+            time.className = 'memory-time';
+            time.textContent = formatMemoryTime(record.savedAt);
+
+            const summary = document.createElement('span');
+            summary.className = 'memory-result';
+            summary.textContent = memoryResultSummary(record);
+
+            const actions = document.createElement('span');
+            actions.className = 'memory-row-actions';
+
+            const loadButton = document.createElement('button');
+            loadButton.className = 'tool-button';
+            loadButton.type = 'button';
+            loadButton.textContent = '加载';
+            loadButton.addEventListener('click', () => loadMemoryRecord(record.name));
+
+            const deleteButton = document.createElement('button');
+            deleteButton.className = 'tool-button';
+            deleteButton.type = 'button';
+            deleteButton.textContent = '删除';
+            deleteButton.addEventListener('click', () => deleteMemoryRecord(record.name));
+
+            actions.append(loadButton, deleteButton);
+            row.append(name, time, summary, actions);
+            container.append(row);
+          });
+        }
+
+        function saveMemoryRecord() {
+          const nameInput = document.getElementById('memory-name');
+          const name = nameInput ? nameInput.value.trim() : '';
+          if (!name) {
+            setMemoryStatus('请先填写客户名称再保存。', true);
+            if (nameInput) nameInput.focus();
+            return;
+          }
+
+          const existing = memoryRecords[name];
+          if (existing) {
+            const time = formatMemoryTime(existing.savedAt);
+            if (!confirm(`客户「${name}」已有测算记录（${time}），是否覆盖？`)) {
+              setMemoryStatus('已取消覆盖，原记录保持不变。', true);
+              return;
+            }
+          }
+
+          memoryRecords[name] = Object.assign(captureMemorySnapshot(), { name });
+          if (!persistMemory()) return;
+
+          try {
+            localStorage.setItem(MEMORY_NAME_KEY, name);
+          } catch (error) { /* 忽略 */ }
+
+          renderMemoryList();
+          const saved = memoryRecords[name];
+          setMemoryStatus(`已${existing ? '覆盖' : '保存'}客户「${name}」（${saved.tag || '无光伏'}）的测算记录。`);
+          if (syncAutoEnabled() && syncConfigured()) {
+            pushCloud().catch((error) => setSyncStatus(error.message, true));
+          }
+        }
+
+        function loadMemoryRecord(name) {
+          const record = memoryRecords[name];
+          if (!record) return;
+
+          const inputs = record.inputs || {};
+          state.noPv2026 = toCurve(inputs.noPv2026 || []);
+          state.pvCustomer = toCurve(inputs.pvCustomer || []);
+          const setValue = (id, value) => {
+            const element = document.getElementById(id);
+            if (element) element.value = String(value);
+          };
+          setValue('pv-monthly-gen', inputs.pvMonthlyGen || 0);
+          setValue('pv-monthly-consume', inputs.pvMonthlyConsume || 0);
+          setValue('pv-customer-gen', inputs.pvCustomerGen || 0);
+          setValue('pv-customer-export', inputs.pvCustomerExport || 0);
+          setValue('pv-customer-consume', inputs.pvCustomerConsume || 0);
+
+          const nameInput = document.getElementById('memory-name');
+          if (nameInput) nameInput.value = record.name;
+          const tagSelect = document.getElementById('memory-tag');
+          if (tagSelect && (record.tag === '有光伏' || record.tag === '无光伏')) {
+            tagSelect.value = record.tag;
+          }
+
+          renderAll();
+          setMemoryStatus(`已加载客户「${record.name}」的测算记录（${formatMemoryTime(record.savedAt)}）。`);
+        }
+
+        function deleteMemoryRecord(name) {
+          if (!memoryRecords[name]) return;
+          if (!confirm(`确定删除客户「${name}」的测算记录？删除后不可恢复。`)) return;
+          delete memoryRecords[name];
+          if (!persistMemory()) return;
+          renderMemoryList();
+          setMemoryStatus(`已删除客户「${name}」的测算记录。`);
+          if (syncAutoEnabled() && syncConfigured()) {
+            pushCloud({ deleted: [name] }).catch((error) => setSyncStatus(error.message, true));
+          }
+        }
+
+        function downloadMemory() {
+          const payload = {
+            version: 1,
+            province: MEMORY_PROVINCE,
+            exportedAt: new Date().toISOString(),
+            records: Object.values(memoryRecords),
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+          link.href = url;
+          link.download = `${MEMORY_PROVINCE}-客户测算记忆库-${stamp}.json`;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          setMemoryStatus(`已导出 ${payload.records.length} 条记录。`);
+        }
+
+        function importMemoryFile(file) {
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            let payload;
+            try {
+              payload = JSON.parse(event.target.result);
+            } catch (error) {
+              alert('导入失败：不是有效的 JSON 文件。');
+              return;
+            }
+
+            const list = payload && Array.isArray(payload.records) ? payload.records : [];
+            const valid = list.filter(
+              (record) => record && typeof record.name === 'string' && record.name.trim(),
+            );
+            if (valid.length === 0) {
+              alert('导入失败：文件中没有可识别的客户记录。');
+              return;
+            }
+
+            const duplicates = valid.filter((record) => memoryRecords[record.name.trim()]);
+            if (duplicates.length > 0 && !confirm(`导入数据中有 ${duplicates.length} 条记录与现有客户同名，是否覆盖？`)) {
+              setMemoryStatus('已取消导入，现有记录保持不变。', true);
+              return;
+            }
+
+            valid.forEach((record) => {
+              const name = record.name.trim();
+              memoryRecords[name] = Object.assign({}, record, { name });
+            });
+            if (!persistMemory()) return;
+
+            renderMemoryList();
+            setMemoryStatus(`已导入 ${valid.length} 条记录。`);
+          };
+          reader.readAsText(file);
+        }
+
+        // ──── 云端同步（GitHub Contents API，Token 仅存本机） ────
+        function setSyncStatus(message, warn = false) {
+          const element = document.getElementById('sync-status');
+          if (!element) return;
+          element.textContent = message;
+          if (warn) element.dataset.state = 'warn';
+          else delete element.dataset.state;
+        }
+
+        function syncStorageGet(key) {
+          try {
+            return localStorage.getItem(key) || '';
+          } catch (error) {
+            return '';
+          }
+        }
+
+        function syncStorageSet(key, value) {
+          try {
+            localStorage.setItem(key, value);
+          } catch (error) { /* 忽略 */ }
+        }
+
+        function defaultSyncRepo() {
+          const host = location.hostname || '';
+          if (host.endsWith('.github.io')) {
+            const owner = host.slice(0, -'.github.io'.length);
+            const repo = location.pathname.split('/').filter(Boolean)[0] || '';
+            if (owner && repo) return `${owner}/${repo}`;
+          }
+          return '';
+        }
+
+        function loadSyncSettings() {
+          return {
+            repo: syncStorageGet(SYNC_REPO_KEY) || defaultSyncRepo(),
+            branch: syncStorageGet(SYNC_BRANCH_KEY) || 'main',
+            token: syncStorageGet(SYNC_TOKEN_KEY),
+            path: syncStorageGet(SYNC_PATH_KEY) || DEFAULT_SYNC_PATH,
+            auto: syncStorageGet(SYNC_AUTO_KEY) === '1',
+          };
+        }
+
+        function syncConfigured() {
+          const settings = loadSyncSettings();
+          return Boolean(settings.repo && settings.token);
+        }
+
+        function syncAutoEnabled() {
+          return loadSyncSettings().auto;
+        }
+
+        function githubHeaders(token) {
+          return {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+          };
+        }
+
+        function encodePath(path) {
+          return path.split('/').filter(Boolean).map(encodeURIComponent).join('/');
+        }
+
+        function contentsUrl(settings) {
+          return `https://api.github.com/repos/${settings.repo}/contents/${encodePath(settings.path)}`;
+        }
+
+        function encodeBase64(text) {
+          const bytes = new TextEncoder().encode(text);
+          let binary = '';
+          bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+          return btoa(binary);
+        }
+
+        function decodeBase64(value) {
+          const binary = atob(String(value).replace(/\s/g, ''));
+          const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+          return new TextDecoder().decode(bytes);
+        }
+
+        async function fetchCloud() {
+          const settings = loadSyncSettings();
+          if (!settings.repo || !settings.token) throw new Error('请先填写仓库和 Token。');
+          const response = await fetch(
+            `${contentsUrl(settings)}?ref=${encodeURIComponent(settings.branch)}`,
+            { headers: githubHeaders(settings.token), cache: 'no-store' },
+          );
+          if (response.status === 404) return { records: {}, sha: null };
+          if (!response.ok) {
+            throw new Error(`读取云端失败（HTTP ${response.status}），请检查仓库、分支和 Token 权限。`);
+          }
+          const data = await response.json();
+          let text = '';
+          if (data.content) {
+            text = decodeBase64(data.content);
+          } else if (data.download_url) {
+            const raw = await fetch(data.download_url, { cache: 'no-store' });
+            text = await raw.text();
+          }
+          let records = {};
+          if (text.trim()) {
+            try {
+              const parsed = JSON.parse(text);
+              if (parsed && parsed.records && typeof parsed.records === 'object') records = parsed.records;
+            } catch (error) {
+              throw new Error('云端数据文件不是有效 JSON，已停止同步。');
+            }
+          }
+          return { records, sha: data.sha || null };
+        }
+
+        async function pushCloud({ deleted = [] } = {}) {
+          if (!syncConfigured()) {
+            setSyncStatus('请先填写仓库和 Token 后再推送。', true);
+            return false;
+          }
+          setSyncStatus('正在推送到云端…');
+          for (let attempt = 0; attempt < 2; attempt += 1) {
+            const settings = loadSyncSettings();
+            const remote = await fetchCloud();
+            const merged = Object.assign({}, remote.records);
+            Object.entries(memoryRecords).forEach(([name, record]) => {
+              const existing = merged[name];
+              if (!existing || new Date(record.savedAt) >= new Date(existing.savedAt)) {
+                merged[name] = record;
+              }
+            });
+            deleted.forEach((name) => { delete merged[name]; });
+            const payload = JSON.stringify({
+              version: 1,
+              province: MEMORY_PROVINCE,
+              updatedAt: new Date().toISOString(),
+              records: merged,
+            }, null, 2);
+            const body = {
+              message: `更新${MEMORY_PROVINCE}客户测算记忆库`,
+              content: encodeBase64(payload),
+              branch: settings.branch,
+            };
+            if (remote.sha) body.sha = remote.sha;
+            const response = await fetch(contentsUrl(settings), {
+              method: 'PUT',
+              headers: githubHeaders(settings.token),
+              body: JSON.stringify(body),
+            });
+            if (response.ok) {
+              memoryRecords = merged;
+              persistMemory();
+              renderMemoryList();
+              setSyncStatus(`已同步 ${Object.keys(merged).length} 条记录到云端。`);
+              return true;
+            }
+            if (response.status === 409 || response.status === 422) continue;
+            throw new Error(`推送失败（HTTP ${response.status}），请检查 Token 是否有 Contents 写入权限。`);
+          }
+          throw new Error('推送失败：云端刚被其他人更新，请重试。');
+        }
+
+        async function pullCloud() {
+          if (!syncConfigured()) {
+            setSyncStatus('请先填写仓库和 Token 后再拉取。', true);
+            return;
+          }
+          setSyncStatus('正在从云端拉取…');
+          const remote = await fetchCloud();
+          let updated = 0;
+          Object.entries(remote.records).forEach(([name, record]) => {
+            if (!record || typeof record !== 'object') return;
+            const local = memoryRecords[name];
+            if (!local || new Date(record.savedAt) > new Date(local.savedAt)) {
+              memoryRecords[name] = Object.assign({}, record, { name });
+              updated += 1;
+            }
+          });
+          if (updated > 0) {
+            persistMemory();
+            renderMemoryList();
+          }
+          setSyncStatus(`云端共 ${Object.keys(remote.records).length} 条记录，本地更新 ${updated} 条。`);
+        }
+
+        function initSyncPanel() {
+          const repoInput = document.getElementById('sync-repo');
+          const branchInput = document.getElementById('sync-branch');
+          const pathInput = document.getElementById('sync-path');
+          const tokenInput = document.getElementById('sync-token');
+          const autoInput = document.getElementById('sync-auto');
+          if (!repoInput || !branchInput || !pathInput || !tokenInput || !autoInput) return;
+
+          const settings = loadSyncSettings();
+          repoInput.value = settings.repo;
+          branchInput.value = settings.branch;
+          pathInput.value = settings.path;
+          tokenInput.value = settings.token;
+          autoInput.checked = settings.auto;
+
+          const persistSettings = () => {
+            syncStorageSet(SYNC_REPO_KEY, repoInput.value.trim());
+            syncStorageSet(SYNC_BRANCH_KEY, branchInput.value.trim() || 'main');
+            syncStorageSet(SYNC_TOKEN_KEY, tokenInput.value.trim());
+            syncStorageSet(SYNC_PATH_KEY, pathInput.value.trim() || DEFAULT_SYNC_PATH);
+            syncStorageSet(SYNC_AUTO_KEY, autoInput.checked ? '1' : '0');
+            setSyncStatus('同步设置已保存在本机浏览器。');
+          };
+
+          document.getElementById('sync-save').addEventListener('click', persistSettings);
+          autoInput.addEventListener('change', persistSettings);
+          document.getElementById('sync-pull').addEventListener('click', () => {
+            pullCloud().catch((error) => setSyncStatus(error.message, true));
+          });
+          document.getElementById('sync-push').addEventListener('click', () => {
+            pushCloud().catch((error) => setSyncStatus(error.message, true));
+          });
+
+          if (settings.auto && settings.repo && settings.token) {
+            pullCloud().catch((error) => setSyncStatus(error.message, true));
+          }
+        }
+
+        function initMemoryPanel() {
+          const nameInput = document.getElementById('memory-name');
+          const saveButton = document.getElementById('memory-save');
+          const exportButton = document.getElementById('memory-export');
+          const importButton = document.getElementById('memory-import');
+          const importFile = document.getElementById('memory-import-file');
+          if (!saveButton || !exportButton || !importButton || !importFile) return;
+
+          try {
+            if (nameInput) nameInput.value = localStorage.getItem(MEMORY_NAME_KEY) || '';
+          } catch (error) { /* 忽略 */ }
+
+          saveButton.addEventListener('click', saveMemoryRecord);
+          exportButton.addEventListener('click', downloadMemory);
+          importButton.addEventListener('click', () => {
+            importFile.value = '';
+            importFile.click();
+          });
+          importFile.addEventListener('change', () => {
+            if (importFile.files && importFile.files.length > 0) {
+              importMemoryFile(importFile.files[0]);
+            }
+          });
+          if (nameInput) {
+            nameInput.addEventListener('keydown', (event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                saveMemoryRecord();
+              }
+            });
+          }
+          document.querySelectorAll('#memory-filter button[data-filter]').forEach((button) => {
+            button.addEventListener('click', () => {
+              memoryFilter = button.dataset.filter || '全部';
+              document.querySelectorAll('#memory-filter button[data-filter]').forEach((item) => {
+                item.classList.toggle('is-active', item === button);
+              });
+              renderMemoryList();
+            });
+          });
+          renderMemoryList();
+          initSyncPanel();
+        }
+
+        initMemoryPanel();
 
         renderAll();
       })();
