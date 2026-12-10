@@ -659,7 +659,7 @@
 
       <section class="result-strip" aria-label="计算结果" aria-live="polite">
         <article class="result-card">
-          <span>2026 曲线优势 /厘</span>
+          <span>2027 曲线优势 /厘</span>
           <output id="result-2026">--</output>
         </article>
       </section>
@@ -669,7 +669,7 @@
           <div class="panel-heading">
             <div>
               <p class="panel-kicker">负荷输入</p>
-              <h2 id="curve-2026-title">2026 无光伏客户负荷曲线<small>（不适用浮动部分）</small></h2>
+              <h2 id="curve-2026-title">2027 无光伏客户负荷曲线<small>（不适用浮动部分）</small></h2>
             </div>
             <div class="panel-actions">
               <span class="unit">单位：MWh/kWh</span>
@@ -682,12 +682,12 @@
             class="curve-grid"
             id="curve-2026"
             role="group"
-            aria-label="2026 无光伏客户负荷曲线"
+            aria-label="2027 无光伏客户负荷曲线"
           ></div>
           <div
             class="curve-chart"
             id="curve-chart-2026"
-            aria-label="2026 无光伏客户负荷曲线预览"
+            aria-label="2027 无光伏客户负荷曲线预览"
           ></div>
         </section>
       </div>
@@ -711,7 +711,7 @@
         <hr class="pv-divider">
         <div class="pv-row">
           <div class="pv-field">
-            <label>2026 度电影响 /厘</label>
+            <label>2027 度电影响 /厘</label>
             <output id="pv-impact-2026">--</output>
           </div>
         </div>
@@ -743,7 +743,7 @@
             <input id="pv-customer-consume" type="number" step="any" inputmode="decimal" min="0" value="1000">
           </div>
           <div class="pv-field">
-            <label>2026 曲线优势 /厘</label>
+            <label>2027 曲线优势 /厘</label>
             <output id="pv-customer-result-2026">--</output>
           </div>
         </div>
@@ -946,7 +946,7 @@
 
         function renderResults() {
           const result = core.calculate(state.noPv2026);
-          // 2026 曲线优势固定调整 −2
+          // 2027 曲线优势固定调整 −2
           const curve2026 = result.curve2026 === null ? null : result.curve2026 - 2;
           document.getElementById('result-2026').textContent = core.formatNumber(curve2026);
           renderPVImpact();
@@ -954,11 +954,11 @@
 
         // ──── 自有光伏影响 ────
         // @@@CONFIG:PV_PRICE@@@
-        const PV_PRICE_2026 = 190; // 2026 晴天估价 (元/MWh)
+        const PV_PRICE_2026 = 190; // 2027 晴天估价 (元/MWh)
         // @@@CONFIG_END@@@
 
         // @@@CONFIG:MARKET_AVG@@@
-        const MARKET_AVG_2026 = 340; // 2026 市场均值 (元/MWh)
+        const MARKET_AVG_2026 = 340; // 2027 市场均值 (元/MWh)
         // @@@CONFIG_END@@@
 
         function readPvNumber(id) {
@@ -1329,7 +1329,7 @@
           renderInputs(
             'curve-2026',
             'noPv2026',
-            '2026 无光伏客户负荷曲线',
+            '2027 无光伏客户负荷曲线',
             state.noPv2026,
           );
           renderInputs(
@@ -1338,7 +1338,7 @@
             '光伏客户负荷曲线',
             state.pvCustomer,
           );
-          renderCurveChart('curve-chart-2026', state.noPv2026, '2026 无光伏客户负荷曲线');
+          renderCurveChart('curve-chart-2026', state.noPv2026, '2027 无光伏客户负荷曲线');
           renderResults();
           renderPvCustomer();
         }
@@ -1358,7 +1358,7 @@
             renderCurveChart(
               'curve-chart-2026',
               state[curveInput.dataset.curve],
-              '2026 无光伏客户负荷曲线',
+              '2027 无光伏客户负荷曲线',
             );
           }
 
@@ -1392,7 +1392,7 @@
         });
 
         const CURVE_LABELS = {
-          noPv2026: '2026无光伏客户负荷',
+          noPv2026: '2027无光伏客户负荷',
           pvCustomer: '光伏客户负荷曲线',
         };
 
