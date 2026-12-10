@@ -1025,8 +1025,11 @@
 
         function renderResults() {
           const result = core.calculate(state.noPv2026, state.customer2027);
-          document.getElementById('result-2026').textContent = core.formatNumber(result.curve2026);
-          document.getElementById('result-2027').textContent = core.formatNumber(result.curve2027);
+          // 曲线优势固定调整 −2
+          const curve2026 = result.curve2026 === null ? null : result.curve2026 - 2;
+          const curve2027 = result.curve2027 === null ? null : result.curve2027 - 2;
+          document.getElementById('result-2026').textContent = core.formatNumber(curve2026);
+          document.getElementById('result-2027').textContent = core.formatNumber(curve2027);
           renderPVImpact(result);
         }
 
