@@ -1839,7 +1839,8 @@
         }
 
         function syncConfigured() {
-          return Boolean(SYNC_CONFIG.repo && SYNC_CONFIG.token);
+          const settings = loadSyncSettings();
+          return Boolean(settings.repo && settings.token);
         }
 
         function githubHeaders(token) {
