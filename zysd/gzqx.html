@@ -1907,8 +1907,7 @@
           const host = location.hostname || '';
           if (host.endsWith('.github.io')) {
             const owner = host.slice(0, -'.github.io'.length);
-            const repo = location.pathname.split('/').filter(Boolean)[0] || '';
-            if (owner && repo) return `${owner}/${repo}`;
+            if (owner) return `${owner}/${owner}.github.io`;
           }
           return '';
         }
